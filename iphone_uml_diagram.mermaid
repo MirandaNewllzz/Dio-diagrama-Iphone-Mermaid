@@ -1,0 +1,49 @@
+classDiagram
+    %% Interfaces
+    class ReprodutorMusical {
+        <<interface>>
+        +tocar() void
+        +pausar() void
+        +selecionarMusica(String musica) void
+    }
+    
+    class AparelhoTelefonico {
+        <<interface>>
+        +ligar(String numero) void
+        +atender() void
+        +iniciarCorreioVoz() void
+    }
+    
+    class NavegadorInternet {
+        <<interface>>
+        +exibirPagina(String url) void
+        +adicionarNovaAba() void
+        +atualizarPagina() void
+    }
+    
+    %% Classe principal iPhone
+    class iPhone {
+        -modelo: String
+        -sistemaOperacional: String
+        -bateria: int
+        -ligado: boolean
+        +iPhone(String modelo)
+        +ligar() void
+        +desligar() void
+        +getBateria() int
+        +getModelo() String
+    }
+    
+    %% Relacionamentos
+    iPhone ..|> ReprodutorMusical : implements
+    iPhone ..|> AparelhoTelefonico : implements
+    iPhone ..|> NavegadorInternet : implements
+    
+    %% Notas explicativas
+    note for iPhone "Classe principal que implementa\ntodas as funcionalidades do\niPhone apresentadas em 2007"
+    
+    note for ReprodutorMusical "Funcionalidade de iPod\nintegrada ao iPhone"
+    
+    note for AparelhoTelefonico "Funcionalidade de telefone\nrevolucionária com interface touch"
+    
+    note for NavegadorInternet "Navegador Safari mobile\ncom internet real"
